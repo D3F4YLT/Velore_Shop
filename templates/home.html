@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block title %}VELORÉ — Премиум одежда{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Новая коллекция — 2025</p>
+    <h1 class="hero-title">
+      Одежда, которая<br>молчит громче слов
+    </h1>
+    <p class="hero-subtitle">
+      Архитектурный крой. Итальянские материалы.<br>Молчаливая роскошь.
+    </p>
+    <a href="{% url 'catalogue' %}" class="btn-primary">Смотреть каталог</a>
+  </div>
+  <div class="hero-image-wrap">
+    <img
+      src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=1200&q=95&fit=crop"
+      alt="VELORÉ Collection"
+      class="hero-image"
+    >
+  </div>
+</section>
+
+{% if featured_products %}
+<section class="featured-section">
+  <div class="section-header">
+    <span class="section-label">Избранное</span>
+    <h2 class="section-title">Новые поступления</h2>
+  </div>
+  <div class="product-grid">
+    {% for product in featured_products %}
+    <a href="{% url 'product_detail' product.pk %}" class="product-card">
+      <div class="product-card-image-wrap">
+        <img src="{{ product.image }}" alt="{{ product.name }}" class="product-card-image" loading="lazy">
+        <div class="product-card-overlay">
+          <span class="product-card-cta">Подробнее</span>
+        </div>
+      </div>
+      <div class="product-card-info">
+        <p class="product-card-category">{{ product.category.name }}</p>
+        <h3 class="product-card-name">{{ product.name }}</h3>
+        <p class="product-card-price">{{ product.price_formatted }}</p>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="section-footer">
+    <a href="{% url 'catalogue' %}" class="btn-ghost">Весь каталог</a>
+  </div>
+</section>
+{% endif %}
+
+<section class="manifesto">
+  <div class="manifesto-inner">
+    <p class="manifesto-text">
+      «VELORÉ — это не бренд. Это решение носить меньше, но лучше.
+      Каждая вещь создаётся один раз и остаётся навсегда.»
+    </p>
+  </div>
+</section>
+
+{% endblock %}

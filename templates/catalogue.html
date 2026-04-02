@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Каталог — VELORÉ{% endblock %}
+
+{% block content %}
+
+<div class="catalogue">
+  <div class="catalogue-header">
+    <h1 class="catalogue-title">Каталог</h1>
+    <p class="catalogue-count">{{ products|length }} позиций</p>
+  </div>
+
+  <div class="catalogue-filters">
+    <a href="{% url 'catalogue' %}" class="filter-btn {% if not active_category %}filter-btn--active{% endif %}">
+      Все
+    </a>
+    {% for cat in categories %}
+    <a href="{% url 'catalogue' %}?category={{ cat.slug }}" class="filter-btn {% if active_category.slug == cat.slug %}filter-btn--active{% endif %}">
+      {{ cat.name }}
+    </a>
+    {% endfor %}
+  </div>
+
+  <div class="product-grid product-grid--catalogue">
+    {% for product in products %}
+    <a href="{% url 'product_detail' product.pk %}" class="product-card">
+      <div class="product-card-image-wrap">
+        <img src="{{ product.image }}" alt="{{ product.name }}" class="product-card-image" loading="lazy">
+        <div class="product-card-overlay">
+          <span class="product-card-cta">Подробнее</span>
+        </div>
+      </div>
+      <div class="product-card-info">
+        <p class="product-card-category">{{ product.category.name }}</p>
+        <h3 class="product-card-name">{{ product.name }}</h3>
+        <p class="product-card-price">{{ product.price_formatted }}</p>
+      </div>
+    </a>
+    {% empty %}
+    <p class="empty-state">В этой категории пока нет товаров.</p>
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

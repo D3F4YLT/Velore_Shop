@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} — VELORÉ{% endblock %}
+
+{% block content %}
+
+<div class="product-detail">
+  <div class="product-detail-inner">
+
+    <div class="product-detail-image-wrap">
+      <img src="{{ product.image }}" alt="{{ product.name }}" class="product-detail-image">
+    </div>
+
+    <div class="product-detail-info">
+      <p class="product-detail-category">{{ product.category.name }}</p>
+      <h1 class="product-detail-name">{{ product.name }}</h1>
+      <p class="product-detail-price">{{ product.price_formatted }}</p>
+
+      <div class="product-divider"></div>
+
+      <p class="product-detail-description">{{ product.description }}</p>
+
+      <div class="product-divider"></div>
+
+      <div class="size-selector">
+        <p class="size-label">Размер</p>
+        <div class="size-options" id="size-options">
+          <button type="button" class="size-btn" onclick="selectSize(this)">XS</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">S</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">M</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">L</button>
+          <button type="button" class="size-btn" onclick="selectSize(this)">XL</button>
+        </div>
+      </div>
+
+      <form method="post" action="{% url 'add_to_cart' product.pk %}" id="add-to-cart-form">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="1">
+        <button type="submit" class="btn-add-cart" id="add-btn" disabled>
+          Выберите размер
+        </button>
+      </form>
+
+      <a href="{% url 'catalogue' %}" class="product-back-link">← Вернуться в каталог</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function selectSize(btn) {
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('size-btn--active'));
+  btn.classList.add('size-btn--active');
+  const addBtn = document.getElementById('add-btn');
+  addBtn.disabled = false;
+  addBtn.textContent = 'Добавить в корзину';
+}
+</script>
+
+{% endblock %}

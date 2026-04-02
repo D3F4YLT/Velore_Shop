@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Корзина — VELORÉ{% endblock %}
+
+{% block content %}
+
+<div class="cart">
+  <div class="cart-header">
+    <h1 class="cart-title">Корзина</h1>
+    {% if items %}
+      <span class="cart-count">{{ cart.item_count }}
+        {% with n=cart.item_count %}
+          {% if n == 1 %}позиция{% elif n < 5 %}позиции{% else %}позиций{% endif %}
+        {% endwith %}
+      </span>
+    {% endif %}
+  </div>
+
+  {% if not items %}
+  <div class="cart-empty">
+    <p class="cart-empty-text">Ваша корзина пуста</p>
+    <a href="{% url 'catalogue' %}" class="btn-primary">Перейти в каталог</a>
+  </div>
+
+  {% else %}
+  <div class="cart-layout">
+    <div class="cart-items">
+      {% for item in items %}
+      <div class="cart-item">
+
+        <a href="{% url 'product_detail' item.product.pk %}" class="cart-item-image-wrap">
+          <img src="{{ item.product.image }}" alt="{{ item.product.name }}" class="cart-item-image">
+        </a>
+
+        <div class="cart-item-details">
+          <p class="cart-item-category">{{ item.product.category.name }}</p>
+          <a href="{% url 'product_detail' item.product.pk %}" class="cart-item-name">{{ item.product.name }}</a>
+          <p class="cart-item-price">{{ item.product.price_formatted }}</p>
+
+          <div class="cart-item-controls">
+            <form method="post" action="{% url 'update_cart' item.pk %}" class="qty-form">
+              {% csrf_token %}
+              <div class="qty-controls">
+                <button type="submit" name="quantity" value="{{ item.quantity|add:'-1' }}" class="qty-btn">−</button>
+                <span class="qty-value">{{ item.quantity }}</span>
+                <button type="submit" name="quantity" value="{{ item.quantity|add:'1' }}" class="qty-btn">+</button>
+              </div>
+            </form>
+            <p class="cart-item-subtotal">{{ item.subtotal_formatted }}</p>
+          </div>
+        </div>
+
+        <form method="post" action="{% url 'remove_from_cart' item.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="cart-item-remove" title="Удалить">✕</button>
+        </form>
+
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="cart-summary">
+      <h2 class="cart-summary-title">Итог</h2>
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row">
+          <span>Товаров</span>
+          <span>{{ cart.item_count }}</span>
+        </div>
+        <div class="cart-summary-row cart-summary-row--total">
+          <span>Итого</span>
+          <span>{{ cart.total_formatted }}</span>
+        </div>
+      </div>
+      <button class="btn-checkout" onclick="alert('Функция оформления заказа в разработке')">
+        Оформить заказ
+      </button>
+      <form method="post" action="{% url 'clear_cart' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-clear">Очистить корзину</button>
+      </form>
+      <a href="{% url 'catalogue' %}" class="cart-continue-link">← Продолжить покупки</a>
+    </div>
+  </div>
+  {% endif %}
+</div>
+
+{% endblock %}
